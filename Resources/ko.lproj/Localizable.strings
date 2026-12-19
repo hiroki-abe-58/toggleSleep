@@ -1,0 +1,28 @@
+/* 각 키의 의미는 en.lproj/Localizable.strings의 주석을 참고하세요. */
+
+"status.on" = "잠자기 방지: ON";
+"status.onUntil" = "잠자기 방지: ON (%1$@까지, %2$@ 남음)";
+"status.off" = "잠자기 방지: OFF";
+"status.pending" = "잠자기 방지: 변경 중…";
+"status.error" = "오류: %@";
+
+"autoOff.title" = "잠자기 방지를 껐습니다";
+"autoOff.summary" = "%1$@에 자동으로 껐습니다. %2$@";
+"reason.timer" = "타이머가 끝났습니다.";
+"reason.battery" = "배터리 잔량이 %1$ld%%입니다(하한: %2$ld%%).";
+"reason.overheating" = "Mac이 과열되었습니다.";
+
+"menu.turnOn" = "켜기";
+"menu.turnOnFor" = "시간을 정해 켜기";
+"menu.turnOff" = "끄기";
+"menu.batteryLimit" = "배터리 부족 시 끄기";
+"menu.batteryLimit.never" = "안 함";
+"menu.overheating" = "과열 시 끄기";
+"menu.toggleOnLaunch" = "실행 시 전환";
+"menu.launchAtLogin" = "로그인 시 실행";
+"menu.about" = "ToggleSleep에 관하여";
+
+"alert.failed.title" = "잠자기 설정을 변경할 수 없습니다";
+"alert.failed.hint" = "처음 실행하는 경우 scripts/install.sh로 sudoers 규칙을 설치하세요.";
+"alert.blocked.title" = "잠자기 방지를 켜지 않았습니다";
+"alert.blocked.hint" = "안전장치 설정은 Dock 메뉴에서 변경할 수 있습니다.";

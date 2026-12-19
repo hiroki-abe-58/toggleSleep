@@ -1,0 +1,28 @@
+/* 各键的含义请参见 en.lproj/Localizable.strings 中的注释。 */
+
+"status.on" = "防止休眠：ON";
+"status.onUntil" = "防止休眠：ON（至 %1$@，剩余 %2$@）";
+"status.off" = "防止休眠：OFF";
+"status.pending" = "防止休眠：正在更新…";
+"status.error" = "错误：%@";
+
+"autoOff.title" = "已关闭防止休眠";
+"autoOff.summary" = "已于 %1$@ 自动关闭。%2$@";
+"reason.timer" = "定时已结束。";
+"reason.battery" = "电池电量为 %1$ld%%（下限：%2$ld%%）。";
+"reason.overheating" = "Mac 温度过高。";
+
+"menu.turnOn" = "开启";
+"menu.turnOnFor" = "限时开启";
+"menu.turnOff" = "关闭";
+"menu.batteryLimit" = "电量不足时关闭";
+"menu.batteryLimit.never" = "永不";
+"menu.overheating" = "过热时关闭";
+"menu.toggleOnLaunch" = "启动时切换";
+"menu.launchAtLogin" = "登录时启动";
+"menu.about" = "关于 ToggleSleep";
+
+"alert.failed.title" = "无法更改休眠设置";
+"alert.failed.hint" = "如果是首次运行，请使用 scripts/install.sh 安装 sudoers 规则。";
+"alert.blocked.title" = "未开启防止休眠";
+"alert.blocked.hint" = "可以在 Dock 菜单中更改安全保护设置。";

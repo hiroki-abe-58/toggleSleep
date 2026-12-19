@@ -1,15 +1,23 @@
 import Foundation
 
-/// Reads and changes the system-wide `disablesleep` power setting through `pmset`.
+/// The system-wide switch that keeps the Mac awake, lid closed included.
+/// A protocol so the rules in `SleepController` can be tested without touching the real one.
+public protocol SleepSetting: Sendable {
+    /// `true` when sleep (including lid-close sleep) is disabled.
+    func isEnabled() throws -> Bool
+    func setEnabled(_ enabled: Bool) throws
+}
+
+/// Reads and changes the `disablesleep` power setting through `pmset`.
 ///
 /// Writing goes through `sudo -n`, so it only works when the sudoers rule installed by
 /// `scripts/install.sh` is present. The command lines below must match that rule exactly.
-struct SleepPrevention: Sendable {
-    enum Failure: LocalizedError {
+public struct SleepPrevention: SleepSetting {
+    public enum Failure: LocalizedError, Equatable {
         case commandFailed(command: String, status: Int32, output: String)
         case settingNotFound
 
-        var errorDescription: String? {
+        public var errorDescription: String? {
             switch self {
             case let .commandFailed(command, status, output):
                 return "`\(command)` exited with status \(status).\n\(output)"
@@ -22,10 +30,18 @@ struct SleepPrevention: Sendable {
     private static let pmset = "/usr/bin/pmset"
     private static let sudo = "/usr/bin/sudo"
 
-    /// `true` when sleep (including lid-close sleep) is disabled.
-    func isEnabled() throws -> Bool {
-        let output = try Self.run(Self.pmset, ["-g"])
-        // The relevant line looks like " SleepDisabled\t\t1".
+    public init() {}
+
+    public func isEnabled() throws -> Bool {
+        try Self.parseSleepDisabled(in: try Self.run(Self.pmset, ["-g"]))
+    }
+
+    public func setEnabled(_ enabled: Bool) throws {
+        _ = try Self.run(Self.sudo, ["-n", Self.pmset, "-a", "disablesleep", enabled ? "1" : "0"])
+    }
+
+    /// Finds the line that looks like " SleepDisabled\t\t1" in the output of `pmset -g`.
+    static func parseSleepDisabled(in output: String) throws -> Bool {
         for line in output.split(separator: "\n") {
             let fields = line.split(whereSeparator: \.isWhitespace)
             guard fields.count >= 2, fields[0] == "SleepDisabled" else { continue }
@@ -36,10 +52,6 @@ struct SleepPrevention: Sendable {
             }
         }
         throw Failure.settingNotFound
-    }
-
-    func setEnabled(_ enabled: Bool) throws {
-        _ = try Self.run(Self.sudo, ["-n", Self.pmset, "-a", "disablesleep", enabled ? "1" : "0"])
     }
 
     /// Runs a command without a shell and returns its combined stdout and stderr.
