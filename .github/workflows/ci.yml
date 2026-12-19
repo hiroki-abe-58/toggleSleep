@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test and build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Show the toolchain
+        run: swift --version
+      - name: Run the tests
+        run: ./scripts/test.sh
+      - name: Build the app
+        run: ./scripts/build.sh
+      - name: Check the bundle
+        run: |
+          app=build/ToggleSleep.app
+          codesign --verify --deep --strict "$app"
+          for binary in "$app/Contents/MacOS/ToggleSleep" "$app/Contents/SharedSupport/bin/togglesleep"; do
+            lipo "$binary" -verify_arch arm64 x86_64
+          done
+          "$app/Contents/SharedSupport/bin/togglesleep" help
+
+  scripts:
+    name: Lint the scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: shellcheck scripts/*.sh

@@ -1,0 +1,40 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security problem, please use private vulnerability reporting instead (see SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Include the text of any alert.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ToggleSleep version
+      description: Right-click the Dock icon > About ToggleSleep, or the commit you built.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+      placeholder: macOS 15.6, MacBook Pro (M1 Max)
+    validations:
+      required: true
+  - type: textarea
+    id: state
+    attributes:
+      label: Output of the commands below
+      description: |
+        ```sh
+        pmset -g | grep SleepDisabled
+        togglesleep status
+        defaults read io.github.hiroki-abe-58.ToggleSleep
+        ```
+      render: text
