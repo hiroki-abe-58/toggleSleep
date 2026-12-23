@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation you are in, rather than the solution you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      description: The sudoers rule allows exactly `pmset -a disablesleep 0` and `1`. Requests that need more are much harder to accept.
+      options:
+        - label: This works without widening the sudoers rule, as far as I can tell.

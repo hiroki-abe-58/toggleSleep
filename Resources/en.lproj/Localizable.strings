@@ -1,0 +1,34 @@
+/* The reference language: Sources/ToggleSleep/L10n.swift lists the keys. */
+
+/* Dock menu: the first line shows the state. %1$@ = time of day, %2$@ = time left. */
+"status.on" = "Sleep prevention: ON";
+"status.onUntil" = "Sleep prevention: ON until %1$@ (%2$@ left)";
+"status.off" = "Sleep prevention: OFF";
+"status.pending" = "Sleep prevention: updating…";
+"status.error" = "Error: %@";
+
+/* Shown when a timer or a safeguard turned sleep prevention off.
+   autoOff.title is a notification title. autoOff.summary is a Dock menu line:
+   %1$@ = time of day, %2$@ = one of the reason.* sentences. */
+"autoOff.title" = "Sleep prevention turned off";
+"autoOff.summary" = "Turned off automatically at %1$@. %2$@";
+"reason.timer" = "The timer ran out.";
+"reason.battery" = "The battery is at %1$ld%% (limit: %2$ld%%).";
+"reason.overheating" = "The Mac is running hot.";
+
+/* Dock menu items. menu.turnOnFor and menu.batteryLimit open submenus. */
+"menu.turnOn" = "Turn On";
+"menu.turnOnFor" = "Turn On For";
+"menu.turnOff" = "Turn Off";
+"menu.batteryLimit" = "Turn Off on Low Battery";
+"menu.batteryLimit.never" = "Never";
+"menu.overheating" = "Turn Off When Overheating";
+"menu.toggleOnLaunch" = "Toggle on Launch";
+"menu.launchAtLogin" = "Launch at Login";
+"menu.about" = "About ToggleSleep";
+
+/* Alerts: a title, then the cause, then the hint. */
+"alert.failed.title" = "Could not change the sleep setting";
+"alert.failed.hint" = "If this is the first run, install the sudoers rule with scripts/install.sh.";
+"alert.blocked.title" = "Sleep prevention was not turned on";
+"alert.blocked.hint" = "You can change the safeguards from the Dock menu.";

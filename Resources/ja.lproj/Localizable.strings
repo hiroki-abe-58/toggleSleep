@@ -1,0 +1,28 @@
+/* 各キーの意味は en.lproj/Localizable.strings のコメントを参照。 */
+
+"status.on" = "スリープ防止: ON";
+"status.onUntil" = "スリープ防止: ON（%1$@ まで、残り %2$@）";
+"status.off" = "スリープ防止: OFF";
+"status.pending" = "スリープ防止: 更新中…";
+"status.error" = "エラー: %@";
+
+"autoOff.title" = "スリープ防止を OFF にしました";
+"autoOff.summary" = "%1$@ に自動で OFF にしました。%2$@";
+"reason.timer" = "タイマーが終了しました。";
+"reason.battery" = "バッテリー残量が %1$ld%% です（下限: %2$ld%%）。";
+"reason.overheating" = "Mac 本体が高温になっています。";
+
+"menu.turnOn" = "ON にする";
+"menu.turnOnFor" = "時間を指定して ON";
+"menu.turnOff" = "OFF にする";
+"menu.batteryLimit" = "バッテリー残量低下で OFF";
+"menu.batteryLimit.never" = "しない";
+"menu.overheating" = "高温時に OFF";
+"menu.toggleOnLaunch" = "起動時にトグル";
+"menu.launchAtLogin" = "ログイン時に起動";
+"menu.about" = "ToggleSleep について";
+
+"alert.failed.title" = "スリープ設定を変更できませんでした";
+"alert.failed.hint" = "初回起動の場合は、scripts/install.sh で sudoers ルールをインストールしてください。";
+"alert.blocked.title" = "スリープ防止を ON にしませんでした";
+"alert.blocked.hint" = "安全装置の設定は Dock メニューから変更できます。";

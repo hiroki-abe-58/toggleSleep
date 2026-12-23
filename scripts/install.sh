@@ -1,6 +1,7 @@
 #!/bin/bash
-# Builds ToggleSleep, installs it to /Applications, and installs a sudoers rule that lets
-# the current user run exactly `/usr/bin/pmset -a disablesleep 0|1` as root without a password.
+# Builds ToggleSleep, installs it to /Applications, links the `togglesleep` command, and
+# installs a sudoers rule that lets the current user run exactly
+# `/usr/bin/pmset -a disablesleep 0|1` as root without a password.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -8,6 +9,9 @@ APP_NAME="ToggleSleep.app"
 INSTALL_DIR="/Applications"
 # sudo ignores files in sudoers.d whose name contains '.' or ends with '~'.
 SUDOERS_FILE="/etc/sudoers.d/togglesleep"
+# /usr/local/bin is on the default PATH, but does not exist on a fresh Apple Silicon Mac.
+CLI_DIR="/usr/local/bin"
+CLI_LINK="$CLI_DIR/togglesleep"
 
 if [[ $EUID -eq 0 ]]; then
   echo "Run this as your normal user, not with sudo. It asks for your password when needed." >&2
@@ -45,6 +49,10 @@ if ! sudo /usr/sbin/visudo -cq; then
   exit 1
 fi
 
+echo "Linking $CLI_LINK"
+sudo /bin/mkdir -p "$CLI_DIR"
+sudo /bin/ln -sf "$INSTALL_DIR/$APP_NAME/Contents/SharedSupport/bin/togglesleep" "$CLI_LINK"
+
 # Prove the rule works without a password: forget the cached credentials, then re-apply
 # the current value (a no-op).
 current="$(/usr/bin/pmset -g | awk '$1 == "SleepDisabled" { print $2 }')"
@@ -61,4 +69,5 @@ Done. Next:
   1. Open $INSTALL_DIR/$APP_NAME (this first launch toggles the setting).
   2. Right-click its Dock icon > Options > Keep in Dock.
 Green = sleep disabled, gray = normal sleep.
+From a terminal: togglesleep help
 EOF
